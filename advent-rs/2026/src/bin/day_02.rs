@@ -42,7 +42,7 @@ fn part2(mut program: Program) -> usize {
     #[allow(unused_assignments)]
     let mut current_waypoint = waypoint_map.next().unwrap();
 
-    while program.len() > 0 {
+    while !program.is_empty() {
         // pop off the instruction that will take us the farthest
         let waypoints_by_distance: Vec<Waypoint> = map()
             .skip_while(|waypoint| waypoint != &current_waypoint)

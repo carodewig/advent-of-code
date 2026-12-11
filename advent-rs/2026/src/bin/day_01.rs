@@ -12,7 +12,7 @@ fn parse_ids(lines: &str) -> Vec<ContainerID> {
         .collect()
 }
 
-/// Count container IDs and return a Vec of unique ContainerIDs, sorted by frequency (increasing).
+/// Count container IDs and return a Vec of unique `ContainerIDs`, sorted by frequency (increasing).
 fn container_ids_by_frequency(ids: &[ContainerID]) -> Vec<ContainerID> {
     let id_frequency_map = ids.iter().counts_by(|c| *c);
     id_frequency_map
