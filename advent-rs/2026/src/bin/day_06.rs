@@ -46,8 +46,6 @@ impl ConnectionMap {
 
     // NB: BFS so that we reach elements in the fewest number of steps possible
     fn reachable_in_exactly_n_steps(&self, start_id: ID, steps: usize) -> HashSet<ID> {
-        let mut visited: HashMap<ID, usize> = HashMap::default();
-
         #[derive(Eq, PartialEq)]
         struct ToVisit {
             id: ID,
@@ -64,6 +62,8 @@ impl ConnectionMap {
                 Some(self.cmp(other))
             }
         }
+
+        let mut visited: HashMap<ID, usize> = HashMap::default();
 
         let mut to_visit = BinaryHeap::default();
         to_visit.push(ToVisit {
@@ -101,8 +101,6 @@ impl ConnectionMap {
     }
 
     fn steps(&self, start_id: ID, target_id: ID) -> usize {
-        let mut visited: HashMap<ID, usize> = HashMap::default();
-
         #[derive(Eq, PartialEq)]
         struct ToVisit {
             id: ID,
@@ -120,6 +118,8 @@ impl ConnectionMap {
                 Some(self.cmp(other))
             }
         }
+
+        let mut visited: HashMap<ID, usize> = HashMap::default();
 
         let mut to_visit = BinaryHeap::default();
         to_visit.push(ToVisit {
@@ -167,8 +167,8 @@ fn find_center(map: &ConnectionMap) -> ID {
 fn locations_at_distance(location: Location, steps: usize) -> HashSet<Location> {
     let mut locations = HashSet::default();
     for x_step in 0..=steps {
-        let x_step = x_step as isize;
-        let y_step = steps as isize - x_step;
+        let x_step = x_step.cast_signed();
+        let y_step = steps.cast_signed() - x_step;
         locations.insert(location + Step::new(x_step, y_step));
         locations.insert(location + Step::new(x_step, -y_step));
         locations.insert(location + Step::new(-x_step, y_step));
@@ -184,7 +184,7 @@ fn determine_location(
     target_id: ID,
 ) -> Option<Location> {
     let mut possible_locations: HashMap<ID, HashSet<Location>> = HashMap::default();
-    for (start_id, start_location) in known_locations.iter() {
+    for (start_id, start_location) in known_locations {
         // start by figuring out how many steps we need to take from each known location to the target id
         let steps = map.steps(*start_id, target_id);
 
@@ -240,7 +240,7 @@ fn triangulate(
 }
 
 fn main() {
-    let map = ConnectionMap::try_from(&read_input_as_string(2026, 6).unwrap()).unwrap();
+    let map = ConnectionMap::from(&read_input_as_string(2026, 6).unwrap());
     println!("part 1: {}", find_center(&map));
 
     let known_locations = HashMap::from([
