@@ -40,7 +40,7 @@ type Barcode = Vec<Option<Color>>;
 
 fn parse_barcodes(input: &str) -> Vec<Barcode> {
     let mut barcodes = vec![];
-    for line in input.trim().split('\n') {
+    for line in input.trim().lines() {
         let barcode = line
             .trim()
             .chars()

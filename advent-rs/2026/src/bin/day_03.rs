@@ -13,13 +13,15 @@ struct TreeMap {
 impl<S: AsRef<str>> From<S> for TreeMap {
     fn from(input: S) -> Self {
         let mut tree_map = Self::default();
-        for (y, line) in input.as_ref().trim().split("\n").enumerate() {
-            tree_map.max_y = tree_map.max_y.max(y as isize);
+        for (y, line) in input.as_ref().lines().enumerate() {
+            tree_map.max_y = tree_map.max_y.max(y.cast_signed());
 
             for (x, elem) in line.trim().chars().enumerate() {
-                tree_map.max_x = tree_map.max_x.max(x as isize);
+                tree_map.max_x = tree_map.max_x.max(x.cast_signed());
                 if elem == '#' {
-                    tree_map.trees.insert(Location::new(x as isize, y as isize));
+                    tree_map
+                        .trees
+                        .insert(Location::new(x.cast_signed(), y.cast_signed()));
                 }
             }
         }

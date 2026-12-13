@@ -25,7 +25,7 @@ impl Button {
                 .replace(&a.to_string(), &b.to_string())
                 .parse()
                 .unwrap(),
-            Self::Octal => format!("{:o}", current_value).parse().unwrap(),
+            Self::Octal => format!("{current_value:o}").parse().unwrap(),
             Self::Backspace => current_value.div_euclid(10),
         }
     }
@@ -65,10 +65,10 @@ impl TryFrom<&str> for Button {
             Ok(Self::Backspace)
         } else if inner.contains("->") {
             let elems: Vec<&str> = inner.split("->").collect();
-            if elems.len() != 2 {
-                Err(ParseError::Unmatchable)
-            } else {
+            if elems.len() == 2 {
                 Ok(Self::Replace(elems[0].parse()?, elems[1].parse()?))
+            } else {
+                Err(ParseError::Unmatchable)
             }
         } else {
             Err(ParseError::Unmatchable)
@@ -91,10 +91,10 @@ fn discover_reachable_part1(
 ) {
     // if we've already explored this path with more presses than are currently available, we can
     // return early
-    if let Some(explored_presses) = reachable.get(&value) {
-        if remaining_presses <= *explored_presses {
-            return;
-        }
+    if let Some(explored_presses) = reachable.get(&value)
+        && remaining_presses <= *explored_presses
+    {
+        return;
     }
 
     // update reachable state with the value
