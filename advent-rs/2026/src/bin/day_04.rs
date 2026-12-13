@@ -1,3 +1,5 @@
+//! Perilous Pier
+
 use common::read_input_as_string;
 use itertools::Itertools;
 
